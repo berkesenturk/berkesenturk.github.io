@@ -6,28 +6,29 @@ const { project: p } = Astro.props;
 ---
 <li class="row" data-project={p.slug} data-private={p.private ? 'true' : undefined}>
   <div>
-    <h3>{p.title}</h3>
+    <div class="title-row">
+      <h3>{p.title}</h3>
+      <Links project={p} />
+    </div>
     {(p.year || p.status) && <p class="meta ui muted">{[p.status, p.year].filter(Boolean).join(', ')}</p>}
   </div>
   <div>
     <p class="blurb">{p.blurb}</p>
     <p class="tags ui muted">{p.tags.join(', ')}</p>
   </div>
-  <Links project={p} />
 </li>
 
 <style>
   .row {
-    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: 0.5rem 2rem; padding-block: 1.35rem; border-bottom: 1px solid var(--line);
   }
   h3 { font-size: var(--s1); letter-spacing: -0.015em; }
   .meta { font-size: var(--s-1); margin: 0.3rem 0 0; }
   .blurb { margin-bottom: 0.4rem; }
   .tags { font-size: var(--s-1); margin: 0; }
-  .row :global(.links) { flex-direction: column; align-items: flex-start; }
+  .title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; }
   @media (max-width: 860px) {
     .row { grid-template-columns: 1fr; }
-    .row :global(.links) { flex-direction: row; }
   }
 </style>

@@ -37,3 +37,16 @@ test('private projects say so', () => {
   assert.ok(blocks.length >= 3, `expected the private projects, got ${blocks.length}`);
   for (const b of blocks) assert.match(b, /Private repository/);
 });
+
+test('project links sit in the title row, above the description', () => {
+  const html = read('index.html');
+  const blocks = html.match(/<(li|article)[^>]*data-project="[^"]+"[\s\S]*?<\/\1>/g) ?? [];
+  assert.ok(blocks.length >= 12, `expected all projects, got ${blocks.length}`);
+  for (const b of blocks) {
+    if (!/class="[^"]*links/.test(b)) continue; // projects with no link and no private note
+    const row = b.match(/<div[^>]*class="[^"]*title-row[\s\S]*?<\/div>/)?.[0] ?? '';
+    assert.match(row, /<h3/, `title row missing in ${b.slice(0, 80)}`);
+    assert.match(row, /class="[^"]*links/, `links not next to title in ${b.slice(0, 80)}`);
+    assert.ok(b.indexOf('class="links') < b.indexOf('class="blurb'), 'links must come before the description');
+  }
+});

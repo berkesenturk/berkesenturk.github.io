@@ -25,7 +25,10 @@ const { project: p, eager = false } = Astro.props;
     ) : null}
   </div>
   <div class="body">
-    <h3>{p.title}</h3>
+    <div class="title-row">
+      <h3>{p.title}</h3>
+      <Links project={p} />
+    </div>
     {p.year && <p class="year ui muted">{p.year}</p>}
     <p class="blurb">{p.blurb}</p>
     {p.bullets && (
@@ -34,7 +37,6 @@ const { project: p, eager = false } = Astro.props;
       </ul>
     )}
     <p class="tags ui muted">{p.tags.join(', ')}</p>
-    <Links project={p} />
   </div>
 </article>
 
@@ -60,12 +62,13 @@ const { project: p, eager = false } = Astro.props;
   }
   .value { font-size: clamp(4rem, 12vw, 8rem); font-weight: 720; line-height: 1; letter-spacing: -0.04em; color: var(--accent); }
   .label { font-size: var(--s0); }
+  .title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1.25rem; }
   h3 { font-size: var(--s3); letter-spacing: -0.025em; }
   .year { font-size: var(--s-1); margin: 0.4rem 0 1rem; }
   .blurb { font-size: 1.08rem; }
   .bullets { padding-left: 1.1rem; margin: 0 0 1rem; }
   .bullets li { margin-bottom: 0.45rem; }
   .bullets li::marker { color: var(--accent); }
-  .tags { font-size: var(--s-1); margin-bottom: 0.8rem; }
+  .tags { font-size: var(--s-1); margin: 0; }
   @media (max-width: 860px) { .feat { grid-template-columns: 1fr; gap: 1.5rem; } .media { position: static; } }
 </style>
