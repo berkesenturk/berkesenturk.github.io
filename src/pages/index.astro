@@ -1,6 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
+import { profile } from '../data/profile';
+import { projects } from '../data/projects';
+import { experience } from '../data/experience';
+import { education } from '../data/education';
+import { skills } from '../data/skills';
 ---
 <Base title="Berke Şentürk: software, ML and data engineer" description="Backend, ML and data engineer in Kassel, Germany." path="/">
-  <div class="wrap"><h1>Berke Şentürk</h1></div>
+  <div class="wrap">
+    <h1>{profile.name}</h1>
+    <p>{profile.pitch}</p>
+    {projects.map((p) => <section data-project={p.slug}><h3>{p.title}</h3><p>{p.blurb}</p></section>)}
+    {experience.map((r) => <div><h3>{r.org}</h3>{r.bullets.map((b) => <p>{b}</p>)}</div>)}
+    {education.map((d) => <div><h3>{d.degree}</h3></div>)}
+    {skills.map((g) => <p>{g.label}: {g.items.join(', ')}</p>)}
+    <p>{profile.languages.join(', ')}</p>
+  </div>
 </Base>
