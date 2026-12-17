@@ -1,4 +1,6 @@
 import type { Project } from './types';
+import gofrretFly from '../assets/img/gofrret-fly.jpg';
+import etlDiagram from '../assets/img/etl-diagram.jpg';
 
 /** Featured first, in display order. Source: career-ops/cv.md (2026-12-17). */
 export const projects: Project[] = [
@@ -17,6 +19,8 @@ export const projects: Project[] = [
     ],
     tags: ['TypeScript', 'React', 'AWS Batch', 'Step Functions', 'Terraform', 'PostgreSQL', 'PostGIS'],
     links: [{ label: 'gofrret.com', href: 'https://gofrret.com' }],
+    image: gofrretFly,
+    imageAlt: 'Gofrret upload step: a thermal and an RGB drone frame of the same solar roof, side by side',
   },
   {
     slug: 'satellite-etl',
@@ -35,6 +39,8 @@ export const projects: Project[] = [
       { label: 'Code', href: 'https://github.com/berkesenturk/SatelliteETL' },
       { label: 'Blog series', href: '/blog/2026/02/17/eo-ml-series-overview/' },
     ],
+    image: etlDiagram,
+    imageAlt: 'Architecture diagram: an API poller, Redis queue, downloader and processor services, raw and processed storage, and a PostgreSQL metadata database',
   },
   {
     slug: 'fraunhofer-thesis',

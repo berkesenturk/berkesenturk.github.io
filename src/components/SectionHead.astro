@@ -1,0 +1,19 @@
+---
+interface Props { id: string; title: string; lede?: string }
+const { id, title, lede } = Astro.props;
+---
+<header class="head">
+  <h2 id={`${id}-title`}>{title}</h2>
+  {lede && <p class="lede muted">{lede}</p>}
+</header>
+
+<style>
+  .head {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 3rem;
+    align-items: end; padding-top: 1rem; margin-bottom: 2.5rem;
+    border-top: 2px solid var(--fg);
+  }
+  h2 { font-size: var(--s4); letter-spacing: -0.03em; }
+  .lede { margin: 0; max-width: 34em; }
+  @media (max-width: 760px) { .head { grid-template-columns: 1fr; } }
+</style>

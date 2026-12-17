@@ -1,0 +1,27 @@
+---
+import { profile } from '../data/profile';
+---
+<section id="contact" class="wrap contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Get in touch</h2>
+  <p class="lead">{profile.availability} Email reaches me directly.</p>
+  <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+  <div class="ctas">
+    <a class="btn primary" href={profile.linkedin}>LinkedIn</a>
+    <a class="btn" href={profile.github}>GitHub</a>
+    <a class="btn" href={profile.cvPath} download>Download CV (PDF)</a>
+  </div>
+</section>
+
+<style>
+  .contact { padding-top: 6rem; }
+  h2 { font-size: var(--s5); letter-spacing: -0.04em; line-height: 0.95; margin-bottom: 1.5rem; }
+  .lead { font-size: var(--s1); max-width: 34em; }
+  .mail {
+    display: inline-block; font-family: var(--display); font-weight: 600;
+    font-size: clamp(1.3rem, 4.5vw, 2.6rem); letter-spacing: -0.02em;
+    color: var(--fg); margin-block: 0.5rem 2rem; overflow-wrap: anywhere;
+    text-decoration-color: var(--accent); text-decoration-thickness: 2px;
+  }
+  .mail:hover { color: var(--accent); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+</style>

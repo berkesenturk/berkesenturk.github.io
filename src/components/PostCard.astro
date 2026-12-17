@@ -1,0 +1,19 @@
+---
+interface Props { title: string; href: string; date: Date; description: string; readTime?: number }
+const { title, href, date, description, readTime } = Astro.props;
+const when = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<li class="post">
+  <p class="when ui muted"><time datetime={date.toISOString().slice(0, 10)}>{when}</time>{readTime && `, ${readTime} min read`}</p>
+  <h3><a href={href}>{title}</a></h3>
+  <p class="desc">{description}</p>
+</li>
+
+<style>
+  .post { padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+  .when { font-size: var(--s-1); margin-bottom: 0.35rem; }
+  h3 { font-size: var(--s1); letter-spacing: -0.015em; margin-bottom: 0.4rem; }
+  h3 a { color: var(--fg); text-decoration: none; }
+  h3 a:hover { color: var(--accent); text-decoration: underline; }
+  .desc { margin: 0; color: var(--muted); max-width: 44em; }
+</style>

@@ -1,0 +1,17 @@
+---
+import type { Project } from '../data/types';
+interface Props { project: Project }
+const { project: p } = Astro.props;
+---
+{(p.links.length > 0 || p.private) && (
+  <p class="links ui">
+    {p.links.map((l) => <a href={l.href}>{l.label}</a>)}
+    {p.private && <span class="note">Private repository</span>}
+  </p>
+)}
+
+<style>
+  .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.95rem; margin: 0; }
+  .links a { font-weight: 560; }
+  .note { color: var(--muted); }
+</style>

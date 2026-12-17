@@ -1,0 +1,33 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { read, exists } from './_util.mjs';
+
+test('has sections', () => {
+  const html = read('index.html');
+  for (const id of ['work', 'experience', 'education', 'writing', 'contact']) {
+    assert.match(html, new RegExp(`id="${id}"`), id);
+  }
+});
+
+test('availability line in hero', () => {
+  const hero = read('index.html').match(/<section[^>]*class="[^"]*hero[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.match(hero, /Open to software, ML and data engineering roles/);
+});
+
+test('CV link points to a shipped file', { todo: 'CV PDF lands in Task 5' }, () => {
+  assert.match(read('index.html'), /href="\/cv\/Berke_Senturk_CV\.pdf"/);
+  assert.ok(exists('cv/Berke_Senturk_CV.pdf'));
+});
+
+test('all images have non-empty alt', () => {
+  const imgs = read('index.html').match(/<img[^>]*>/g) ?? [];
+  assert.ok(imgs.length > 0, 'expected images on the home page');
+  for (const tag of imgs) assert.match(tag, /alt="[^"]+"/, tag);
+});
+
+test('private projects say so', () => {
+  const html = read('index.html');
+  const blocks = html.match(/<(li|article)[^>]*data-private="true"[\s\S]*?<\/\1>/g) ?? [];
+  assert.ok(blocks.length >= 3, `expected the private projects, got ${blocks.length}`);
+  for (const b of blocks) assert.match(b, /Private repository/);
+});
