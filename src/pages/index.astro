@@ -13,11 +13,17 @@ import { projects } from '../data/projects';
 import { experience } from '../data/experience';
 import { education } from '../data/education';
 import { profile } from '../data/profile';
+import { getPublishedPosts, postPath } from '../lib/posts';
 
 const featured = projects.filter((p) => p.featured);
 const more = projects.filter((p) => !p.featured);
-// Task 4 replaces this with getPublishedPosts().slice(0, 3)
-const posts: { title: string; href: string; date: Date; description: string; readTime?: number }[] = [];
+const posts = (await getPublishedPosts()).slice(0, 3).map((p) => ({
+  title: p.data.title,
+  href: postPath(p),
+  date: p.data.date,
+  description: p.data.description ?? '',
+  readTime: p.data.read_time,
+}));
 ---
 <Base
   title="Berke Şentürk: software, ML and data engineer"

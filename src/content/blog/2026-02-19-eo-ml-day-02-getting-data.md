@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Data Retrieval Strategy: ETL Pipeline Design"
 date: 2026-02-19
 series: "ML for Earth Observation"
@@ -10,10 +9,6 @@ skills: [EUMETSAT Data Store, Microservices Design, ETL Pipelines]
 github: https://github.com/berkesenturk/SatelliteETL
 runtime: 1-5 minutes depending on download speed
 data_source: EUMETSAT Data Store (free)
-prev_post: "Data: Meteosat SEVIRI - Overview"
-prev_post_url: /blog/2026/02/18/eo-ml-day-01-what-is-a-satellite-image/
-next_post: ""
-next_post_url: /blog/2026/02/20/eo-ml-day-03-xarray/
 image: /assets/logo.png
 ---
 
@@ -86,7 +81,7 @@ The project is built as a microservices architecture using Docker containers orc
 ---
 ## Detailed Technology Stack
 
-<details markdown="1"> 
+<details> 
 
 <summary>Click to expand table</summary>
 

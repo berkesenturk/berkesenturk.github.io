@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { read, exists, walk, visibleText } from './_util.mjs';
+import { read, walk, visibleText } from './_util.mjs';
 
 const pages = () =>
   walk().filter((f) => /\.(html|xml)$/.test(f)).map((f) => [f, readFileSync(f, 'utf8')]);
@@ -29,7 +29,9 @@ test('German level is B1', () => {
 });
 
 test('no em dashes in page copy', () => {
-  assert.doesNotMatch(visibleText(read('index.html')), /—/);
+  // The writing section quotes the user's own post titles verbatim; only our copy is checked.
+  const html = read('index.html').replace(/<section[^>]*id="writing"[\s\S]*?<\/section>/, '');
+  assert.doesNotMatch(visibleText(html), /—/);
 });
 
 test('featured order', () => {

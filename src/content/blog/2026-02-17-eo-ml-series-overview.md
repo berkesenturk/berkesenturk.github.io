@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "ML for Earth Observation — Series Overview"
 date: 2026-02-17
 series: "ML for Earth Observation"
@@ -7,8 +6,6 @@ categories: [earth-observation, data-engineering, machine-learning, journaling]
 description: "An engineering journal building production level ML systems on satellite data, from raw netCDF files to deployed cloud hole detectors. Full roadmap inside."
 read_time: 5
 skills: ["data engineering project planning"]
-next_post: "Step 1: What Is a Satellite Image, Really?"
-next_post_url: /blog/2026/02/18/eo-ml-day-01-what-is-a-satellite-image/
 image: /assets/logo.png
 ---
 
@@ -39,6 +36,7 @@ Before any model, you need to understand what you're working with. Most DS cours
 |-----|-------|
 | 1 | Data: Meteosat SEVIRI - Overview  |
 | 2 | Data Retrieval Strategy: ETL Pipeline Design |
+| 3 | Dedecting Cloud Holes |
 
 ### Stage 2 — Will come soon!
 

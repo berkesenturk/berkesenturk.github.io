@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Data: Meteosat SEVIRI - Overview"
 date: 2026-02-18
 series: "ML for Earth Observation"
@@ -10,8 +9,6 @@ skills: [Remote Sensing fundamentals, data exploration]
 # github: https://github.com/berkesenturk/eo-ml-30days/blob/main/day01_what_is_a_satellite_image.ipynb
 # runtime: 5 minutes (no GPU needed)
 data_source: EUMETSAT SEVIRI sample scene (free registration)
-next_post: "Data Retrieval Strategy: ETL Pipeline Design"
-next_post_url: /blog/2026/02/19/eo-ml-day-02-getting-data/
 image: /assets/logo.png
 ---
 
