@@ -6,7 +6,6 @@ export const profile = {
     'A master’s in remote sensing means satellite, weather and drone data are familiar ground.',
   availability: 'Open to software, ML and data engineering roles in Germany and Ireland.',
   location: 'Kassel, Germany',
-  relocation: 'Happy to relocate.',
   currently: 'Founder and software engineer, Gofrret',
   education: 'M.Sc. Remote Sensing and Geoinformatics, KIT (1.6)',
   email: 'berkesenturk11@gmail.com',

@@ -8,10 +8,6 @@ import { profile } from '../data/profile';
     <h1 id="hero-name">{profile.name}</h1>
     <p class="pitch">{profile.pitch}</p>
     <p class="background">{profile.background}</p>
-    <p class="status ui">
-      <span class="dot" aria-hidden="true"></span>
-      <span>{profile.availability} Based in {profile.location}. {profile.relocation}</span>
-    </p>
     <div class="ctas">
       <a class="btn primary" href="#work">See the work</a>
       <a class="btn" href={profile.cvPath} download>Download CV (PDF)</a>
@@ -52,17 +48,7 @@ import { profile } from '../data/profile';
     max-width: 38em;
     margin-bottom: 0.6em;
   }
-  .background { max-width: 40em; color: var(--muted); }
-  .status {
-    display: flex; gap: 0.7rem; align-items: baseline;
-    font-size: 0.98rem; margin-block: 1.5rem 1.75rem; max-width: 46em;
-  }
-  .dot {
-    flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%;
-    background: var(--signal);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 25%, transparent);
-    transform: translateY(-0.05rem);
-  }
+  .background { max-width: 40em; color: var(--muted); margin-bottom: 1.75rem; }
   .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
   /* The portrait sits in a raster tile with corner ticks, like a scene footprint. */

@@ -9,9 +9,15 @@ test('has sections', () => {
   }
 });
 
-test('availability line in hero', () => {
+test('hero has no availability line (removed at the user request)', () => {
   const hero = read('index.html').match(/<section[^>]*class="[^"]*hero[\s\S]*?<\/section>/)?.[0] ?? '';
-  assert.match(hero, /Open to software, ML and data engineering roles/);
+  assert.ok(hero, 'hero section not found');
+  assert.doesNotMatch(hero, /Open to software|Happy to relocate|class="[^"]*status/);
+});
+
+test('contact section still states availability', () => {
+  const contact = read('index.html').match(/<section[^>]*id="contact"[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.match(contact, /Open to software, ML and data engineering roles/);
 });
 
 test('CV link points to a shipped file', () => {
