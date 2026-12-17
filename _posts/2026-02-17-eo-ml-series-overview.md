@@ -39,6 +39,7 @@ Before any model, you need to understand what you're working with. Most DS cours
 |-----|-------|
 | 1 | Data: Meteosat SEVIRI - Overview  |
 | 2 | Data Retrieval Strategy: ETL Pipeline Design |
+| 3 | Dedecting Cloud Holes |
 
 ### Stage 2 — Will come soon!
 

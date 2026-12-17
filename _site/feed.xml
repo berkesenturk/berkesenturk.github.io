@@ -1,4 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" /><updated>2026-02-25T19:20:01+01:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Berke Şentürk</title><subtitle>AI • Renewable Energy • Atmospheric Science</subtitle><entry><title type="html">Step 2 — Getting Data: EUMETSAT</title><link href="http://localhost:4000/blog/2026/02/19/eo-ml-day-02-getting-data/" rel="alternate" type="text/html" title="Step 2 — Getting Data: EUMETSAT" /><published>2026-02-19T00:00:00+01:00</published><updated>2026-02-19T00:00:00+01:00</updated><id>http://localhost:4000/blog/2026/02/19/eo-ml-day-02-getting-data</id><content type="html" xml:base="http://localhost:4000/blog/2026/02/19/eo-ml-day-02-getting-data/"><![CDATA[<p>Yesterday I explained what a satellite image actually is. Today we will jump right into the system design of the continuous ETL pipeline design.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" /><updated>2026-03-13T14:50:19+01:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Berke Şentürk</title><subtitle>AI • Renewable Energy • Atmospheric Science</subtitle><entry><title type="html">Step 3: Finalizing the project: SEVIRI ETL</title><link href="http://localhost:4000/blog/2026/03/10/step-3-finalizing-work/" rel="alternate" type="text/html" title="Step 3: Finalizing the project: SEVIRI ETL" /><published>2026-03-10T00:00:00+01:00</published><updated>2026-03-10T00:00:00+01:00</updated><id>http://localhost:4000/blog/2026/03/10/step-3-finalizing-work</id><content type="html" xml:base="http://localhost:4000/blog/2026/03/10/step-3-finalizing-work/"><![CDATA[<p>In the previous stages, we explained what is a satellite image and our design choices for the ETL pipeline, now we will focus on the results of the project.</p>
+
+<h2 id="what-comes-next">What comes next?</h2>
+
+<p>This is the raw material for everything in Weeks 2–4. Tomorrow in Day 3 we open it up and actually look at it with xarray.</p>]]></content><author><name></name></author><category term="earth-observation" /><category term="data-engineering" /><category term="python" /><summary type="html"><![CDATA[Where to get real satellite and atmospheric data, how to navigate the portals without losing your mind, and a Python script that downloads a SEVIRI fog-season dataset in under 10 minutes.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="http://localhost:4000/assets/logo.png" /><media:content medium="image" url="http://localhost:4000/assets/logo.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Data Retrieval Strategy: ETL Pipeline Design</title><link href="http://localhost:4000/blog/2026/02/19/eo-ml-day-02-getting-data/" rel="alternate" type="text/html" title="Data Retrieval Strategy: ETL Pipeline Design" /><published>2026-02-19T00:00:00+01:00</published><updated>2026-02-19T00:00:00+01:00</updated><id>http://localhost:4000/blog/2026/02/19/eo-ml-day-02-getting-data</id><content type="html" xml:base="http://localhost:4000/blog/2026/02/19/eo-ml-day-02-getting-data/"><![CDATA[<p>Yesterday I explained what a satellite image actually is. Today we will jump right into the system design of the continuous ETL pipeline design.</p>
 
 <p>For a production-scale system, which will handle petabytes of data, an architecture is needed which seperates the concerns properly to scale it in cloud environment. Therefore, microservices software design will be implemented to satisy this need. Below explains my design choices:</p>
 
@@ -452,7 +456,7 @@
 
 <h2 id="what-comes-next">What comes next?</h2>
 
-<p>This is the raw material for everything in Weeks 2–4. Tomorrow in Day 3 we open it up and actually look at it with xarray.</p>]]></content><author><name></name></author><category term="earth-observation" /><category term="data-engineering" /><category term="python" /><summary type="html"><![CDATA[Where to get real satellite and atmospheric data, how to navigate the portals without losing your mind, and a Python script that downloads a SEVIRI fog-season dataset in under 10 minutes.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="http://localhost:4000/assets/logo.png" /><media:content medium="image" url="http://localhost:4000/assets/logo.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Step 1 — What Is a Satellite Image, Really?</title><link href="http://localhost:4000/blog/2026/02/18/eo-ml-day-01-what-is-a-satellite-image/" rel="alternate" type="text/html" title="Step 1 — What Is a Satellite Image, Really?" /><published>2026-02-18T00:00:00+01:00</published><updated>2026-02-18T00:00:00+01:00</updated><id>http://localhost:4000/blog/2026/02/18/eo-ml-day-01-what-is-a-satellite-image</id><content type="html" xml:base="http://localhost:4000/blog/2026/02/18/eo-ml-day-01-what-is-a-satellite-image/"><![CDATA[<h2 id="a-satellite-image-is-not-a-photograph">A satellite image is not a photograph</h2>
+<p>In the next step, we will show the results.</p>]]></content><author><name></name></author><category term="earth-observation" /><category term="data-engineering" /><category term="python" /><summary type="html"><![CDATA[Where to get real satellite and atmospheric data, how to navigate the portals without losing your mind, and a Python script that downloads a SEVIRI fog-season dataset in under 10 minutes.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="http://localhost:4000/assets/logo.png" /><media:content medium="image" url="http://localhost:4000/assets/logo.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Data: Meteosat SEVIRI - Overview</title><link href="http://localhost:4000/blog/2026/02/18/eo-ml-day-01-what-is-a-satellite-image/" rel="alternate" type="text/html" title="Data: Meteosat SEVIRI - Overview" /><published>2026-02-18T00:00:00+01:00</published><updated>2026-02-18T00:00:00+01:00</updated><id>http://localhost:4000/blog/2026/02/18/eo-ml-day-01-what-is-a-satellite-image</id><content type="html" xml:base="http://localhost:4000/blog/2026/02/18/eo-ml-day-01-what-is-a-satellite-image/"><![CDATA[<h2 id="a-satellite-image-is-not-a-photograph">A satellite image is not a photograph</h2>
 
 <figure>
   <img src="/assets/sat_data.png" class="small" />
@@ -506,9 +510,9 @@
 
 <hr />
 
-<h2 id="tomorrow">Tomorrow</h2>
+<h2 id="next-step">Next Step</h2>
 
-<p>In Day 2 we actually get our hands on data engineering: I’ll walk through the design choices of the ETL pipeline.</p>]]></content><author><name></name></author><category term="earth-observation" /><category term="remote-sensing" /><category term="fundamentals" /><summary type="html"><![CDATA[A satellite image is not a photograph]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="http://localhost:4000/assets/logo.png" /><media:content medium="image" url="http://localhost:4000/assets/logo.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">ML for Earth Observation — Series Overview</title><link href="http://localhost:4000/blog/2026/02/17/eo-ml-series-overview/" rel="alternate" type="text/html" title="ML for Earth Observation — Series Overview" /><published>2026-02-17T00:00:00+01:00</published><updated>2026-02-17T00:00:00+01:00</updated><id>http://localhost:4000/blog/2026/02/17/eo-ml-series-overview</id><content type="html" xml:base="http://localhost:4000/blog/2026/02/17/eo-ml-series-overview/"><![CDATA[<p>Most data science blog series teach machine learning on Titanic survivors or iris flowers. This one does it on <strong>real pixels from space</strong>.</p>
+<p>In the second 2 we actually get our hands on data engineering: I’ll walk through the design choices of the ETL pipeline.</p>]]></content><author><name></name></author><category term="earth-observation" /><category term="remote-sensing" /><category term="fundamentals" /><summary type="html"><![CDATA[A satellite image is not a photograph]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="http://localhost:4000/assets/logo.png" /><media:content medium="image" url="http://localhost:4000/assets/logo.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">ML for Earth Observation — Series Overview</title><link href="http://localhost:4000/blog/2026/02/17/eo-ml-series-overview/" rel="alternate" type="text/html" title="ML for Earth Observation — Series Overview" /><published>2026-02-17T00:00:00+01:00</published><updated>2026-02-17T00:00:00+01:00</updated><id>http://localhost:4000/blog/2026/02/17/eo-ml-series-overview</id><content type="html" xml:base="http://localhost:4000/blog/2026/02/17/eo-ml-series-overview/"><![CDATA[<p>Most data science blog series teach machine learning on Titanic survivors or iris flowers. This one does it on <strong>real pixels from space</strong>.</p>
 
 <p>Over the next 30 days I’m publishing a daily engineering journal documenting how I build MLOps pipelines using satellite data. Every post has a working notebook, a real dataset, and at least one honest paragraph about what went wrong.</p>
 
@@ -547,23 +551,7 @@
     </tr>
     <tr>
       <td>3</td>
-      <td>ETL Pipeline #1: API Poller, messaging service</td>
-    </tr>
-    <tr>
-      <td>4</td>
-      <td>ETL Pipeline #2: Downloader Service</td>
-    </tr>
-    <tr>
-      <td>5</td>
-      <td>ETL Pipeline #3: Processor Service (transforming data)</td>
-    </tr>
-    <tr>
-      <td>6</td>
-      <td>ETL Pipeline #4:</td>
-    </tr>
-    <tr>
-      <td>7</td>
-      <td>Stage 1 recap: the data pipeline we built, what surprised me</td>
+      <td>Dedecting Cloud Holes</td>
     </tr>
   </tbody>
 </table>
