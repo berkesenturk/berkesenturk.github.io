@@ -100,7 +100,7 @@ export const projects: Project[] = [
     private: true,
     status: 'AI for Nature hackathon',
     blurb:
-      'Dashboard for a game reserve that turns satellite data, camera traps and ranger reports into four indicators, with animal counts from drone video and a snare-risk map.',
+      'Dashboard for a game reserve that turns satellite data, camera traps and ranger reports into four indicators, with a unique count per drone clip and a snare-risk map.',
     tags: ['Next.js', 'YOLOv8', 'BoT-SORT', 'logistic regression'],
     links: [],
   },
@@ -124,7 +124,7 @@ export const projects: Project[] = [
     slug: 'water-masking',
     title: 'NDVI, NDWI and water masking',
     blurb:
-      'Vegetation and water indices from Sentinel-2 and Landsat 8, with a measured NIR threshold for water instead of zero, since atmospheric effects keep NIR above zero over water.',
+      'Vegetation and water indices from Sentinel-2 and Landsat 8, with an examined NIR threshold for water instead of zero, since atmospheric effects keep NIR above zero over water.',
     tags: ['Python', 'Sentinel-2', 'Landsat 8'],
     links: [{ label: 'Code', href: 'https://github.com/berkesenturk/Remote-Sensing-Sentinel-2-EO-Data-Masking-Algorithm' }],
   },

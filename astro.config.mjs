@@ -5,5 +5,6 @@ export default defineConfig({
   site: 'https://berkesenturk.github.io',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/about/') })],
+  redirects: { '/about': '/' },
 });

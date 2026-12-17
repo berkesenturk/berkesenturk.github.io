@@ -38,3 +38,7 @@ test('home lists the latest posts', () => {
   const html = read('index.html');
   for (const p of OLD) assert.match(html, new RegExp(`href="/${p}/"`), p);
 });
+
+test('old /about/ page redirects home', () => {
+  assert.match(read('about/index.html'), /http-equiv="refresh" content="0;url=\/"/);
+});

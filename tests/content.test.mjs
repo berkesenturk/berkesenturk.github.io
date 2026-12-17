@@ -38,3 +38,10 @@ test('featured order', () => {
   const ids = [...read('index.html').matchAll(/data-project="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(ids.slice(0, 3), ['gofrret', 'satellite-etl', 'fraunhofer-thesis']);
 });
+
+test('project wording stays within cv.md', () => {
+  const text = visibleText(read('index.html'));
+  // cv.md: "a unique count per clip" (no species claim); "an examined NIR threshold"
+  assert.doesNotMatch(text, /animal counts/);
+  assert.match(text, /examined NIR threshold/);
+});
