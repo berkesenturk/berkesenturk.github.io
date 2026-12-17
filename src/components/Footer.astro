@@ -1,0 +1,16 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+  <div class="wrap row ui">
+    <span>© {year} Berke Şentürk</span>
+    <span class="muted">Built with Astro. No cookies, no tracking.</span>
+    <a href="/rss.xml">RSS</a>
+  </div>
+</footer>
+
+<style>
+  .foot { border-top: 1px solid var(--line); margin-top: 6rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 2rem; font-size: var(--s-1); }
+  .row a { margin-left: auto; }
+</style>

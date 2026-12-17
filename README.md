@@ -1,8 +1,13 @@
-# Personal Blog 
-This repository powers my personal blog and portfolio.
+# berkesenturk.github.io
 
-## Run locally
+Personal portfolio and blog, built with [Astro](https://astro.build) and deployed to GitHub Pages by
+`.github/workflows/deploy.yml` on every push to `main`.
 
 ```bash
-bundle install
-bundle exec jekyll serve
+npm ci
+npm run dev       # http://localhost:4321
+npm run build && npm test
+```
+
+- Home page content: `src/data/*.ts`
+- Blog posts: `src/content/blog/*.md` (set `draft: true` to keep a post unpublished)

@@ -1,0 +1,24 @@
+---
+import { skills } from '../data/skills';
+---
+<section class="wrap stack" aria-labelledby="stack-title">
+  <h2 id="stack-title" class="visually-hidden">Tools I work with</h2>
+  <dl>
+    {skills.map((g) => (
+      <div>
+        <dt class="ui">{g.label}</dt>
+        <dd>{g.items.join(', ')}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  .stack { padding-block: 2.5rem 1rem; }
+  dl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; margin: 0; }
+  dt { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35rem; }
+  dd { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+  @media (max-width: 960px) { dl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 400px) { dl { grid-template-columns: 1fr; } }
+</style>

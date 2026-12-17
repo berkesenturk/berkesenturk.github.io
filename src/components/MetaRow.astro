@@ -1,0 +1,34 @@
+---
+import { profile } from '../data/profile';
+
+const items = [
+  { term: 'Currently', value: profile.currently },
+  { term: 'Education', value: profile.education },
+  { term: 'Languages', value: 'English, German (B1), Turkish' },
+];
+---
+<div class="wrap">
+  <dl class="meta">
+    {items.map((i) => (
+      <div>
+        <dt class="ui muted">{i.term}</dt>
+        <dd>{i.value}</dd>
+      </div>
+    ))}
+    <div>
+      <dt class="ui muted">Contact</dt>
+      <dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd>
+    </div>
+  </dl>
+</div>
+
+<style>
+  .meta {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem;
+    margin: 0; padding-block: 1.25rem; border-block: 1px solid var(--line);
+  }
+  dt { font-size: var(--s-1); margin-bottom: 0.2rem; }
+  dd { margin: 0; font-size: 0.98rem; line-height: 1.45; overflow-wrap: anywhere; }
+  @media (max-width: 860px) { .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .meta { grid-template-columns: 1fr; gap: 0.9rem; } }
+</style>

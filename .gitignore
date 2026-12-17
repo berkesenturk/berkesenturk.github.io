@@ -1,1 +1,8 @@
+node_modules/
+dist/
+.astro/
+.superpowers/
 GUIDELINES.md
+*:Zone.Identifier
+/C:*
+_site/

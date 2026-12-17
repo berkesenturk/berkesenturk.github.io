@@ -1,0 +1,79 @@
+---
+import Base from './Base.astro';
+import type { Post as PostEntry } from '../lib/posts';
+
+type Nav = { title: string; href: string } | undefined;
+interface Props { entry: PostEntry; path: string; prev?: Nav; next?: Nav }
+const { entry, path, prev, next } = Astro.props;
+const d = entry.data;
+const when = d.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const facts = [
+  d.read_time && { k: 'Reading time', v: `${d.read_time} min` },
+  d.runtime && { k: 'Runtime', v: d.runtime },
+  d.data_source && { k: 'Data', v: d.data_source },
+  d.skills?.length && { k: 'Skills', v: d.skills.join(', ') },
+].filter(Boolean) as { k: string; v: string }[];
+---
+<Base title={`${d.title}: Berke Şentürk`} description={d.description ?? d.title} path={path} type="article">
+  <article class="wrap post">
+    <header class="head">
+      <p class="crumbs ui"><a href="/blog/">Writing</a>{d.series && <span class="muted">, {d.series}</span>}</p>
+      <h1>{d.title}</h1>
+      {d.description && <p class="desc">{d.description}</p>}
+      <p class="when ui muted"><time datetime={d.date.toISOString().slice(0, 10)}>{when}</time></p>
+      {(facts.length > 0 || d.github) && (
+        <dl class="facts ui">
+          {facts.map((f) => <div><dt class="muted">{f.k}</dt><dd>{f.v}</dd></div>)}
+          {d.github && <div><dt class="muted">Code</dt><dd><a href={d.github}>{d.github.replace('https://github.com/', '')}</a></dd></div>}
+        </dl>
+      )}
+    </header>
+
+    <div class="prose">
+      <slot />
+    </div>
+
+    {(prev || next) && (
+      <nav class="pager ui" aria-label="More in this series">
+        {prev ? <a class="prev" href={prev.href}><span class="muted">Previous</span>{prev.title}</a> : <span />}
+        {next && <a class="next" href={next.href}><span class="muted">Next</span>{next.title}</a>}
+      </nav>
+    )}
+  </article>
+</Base>
+
+<style>
+  .post { max-width: 46rem; padding-top: clamp(2.5rem, 6vw, 4.5rem); }
+  .crumbs { font-size: 0.95rem; margin-bottom: 1rem; }
+  h1 { font-size: var(--s4); letter-spacing: -0.03em; margin-bottom: 1rem; }
+  .desc { font-size: var(--s1); line-height: 1.45; }
+  .when { font-size: var(--s-1); }
+  .facts {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem;
+    margin: 1.5rem 0 0; padding-block: 1rem; border-block: 1px solid var(--line); font-size: 0.92rem;
+  }
+  .facts dd { margin: 0.15rem 0 0; overflow-wrap: anywhere; }
+  .prose { margin-top: 2.5rem; font-size: 1.1rem; line-height: 1.7; }
+  .prose :global(h2) { font-size: var(--s2); margin: 2.5rem 0 1rem; letter-spacing: -0.02em; }
+  .prose :global(h3) { font-size: var(--s1); margin: 2rem 0 0.75rem; }
+  .prose :global(hr) { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+  .prose :global(blockquote) { margin: 1.5rem 0; padding-left: 1.25rem; border-left: 3px solid var(--accent); color: var(--muted); }
+  .prose :global(code) { font-size: 0.88em; background: var(--surface); border: 1px solid var(--line); padding: 0.05em 0.3em; border-radius: 3px; }
+  .prose :global(pre) { overflow-x: auto; padding: 1rem; border: 1px solid var(--line); border-radius: 6px; font-size: 0.85rem; line-height: 1.5; }
+  .prose :global(pre code) { border: 0; padding: 0; background: none; }
+  .prose :global(img) { margin: 1.5rem auto; border: 1px solid var(--line); background: #fff; }
+  .prose :global(img.small) { max-width: min(100%, 26rem); }
+  .prose :global(img.large) { width: 100%; }
+  .prose :global(img.center) { margin-inline: auto; }
+  .prose :global(table) { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.9rem; line-height: 1.45; margin: 1.5rem 0; }
+  .prose :global(th), .prose :global(td) { border-bottom: 1px solid var(--line); padding: 0.55rem 0.75rem; text-align: left; vertical-align: top; }
+  .prose :global(th) { font-family: var(--display); font-weight: 600; border-bottom: 2px solid var(--fg); }
+  .prose :global(details) { margin: 1.5rem 0; }
+  .prose :global(summary) { cursor: pointer; font-family: var(--display); font-weight: 560; color: var(--accent); }
+  .prose :global(.callout) { margin: 1.5rem 0; padding: 1rem 1.25rem; background: var(--surface); border-left: 3px solid var(--signal); }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 4rem; padding-top: 1.25rem; border-top: 2px solid var(--fg); }
+  .pager a { display: grid; gap: 0.2rem; text-decoration: none; color: var(--fg); font-weight: 560; }
+  .pager a:hover { color: var(--accent); }
+  .pager span.muted { font-size: var(--s-1); font-weight: 400; }
+  .next { text-align: right; }
+</style>
