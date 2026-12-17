@@ -14,7 +14,7 @@ test('availability line in hero', () => {
   assert.match(hero, /Open to software, ML and data engineering roles/);
 });
 
-test('CV link points to a shipped file', { todo: 'CV PDF lands in Task 5' }, () => {
+test('CV link points to a shipped file', () => {
   assert.match(read('index.html'), /href="\/cv\/Berke_Senturk_CV\.pdf"/);
   assert.ok(exists('cv/Berke_Senturk_CV.pdf'));
 });

@@ -30,3 +30,16 @@ test('no third-party font or script hosts', () => {
 test('latin-ext font subset is shipped', () => {
   assert.ok(walk().some((f) => /latin-ext.*\.woff2$/.test(f)), 'no latin-ext woff2 in dist');
 });
+
+test('og image meta points to a shipped image', () => {
+  assert.match(read('index.html'), /<meta property="og:image" content="https:\/\/berkesenturk\.github\.io\/og\.png">/);
+  assert.ok(walk().some((f) => f.endsWith('/dist/og.png')), 'dist/og.png missing');
+});
+
+test('robots references the sitemap', () => {
+  assert.match(read('robots.txt'), /Sitemap: https:\/\/berkesenturk\.github\.io\/sitemap-index\.xml/);
+});
+
+test('favicon is shipped', () => {
+  assert.ok(walk().some((f) => f.endsWith('/dist/favicon.svg')));
+});
