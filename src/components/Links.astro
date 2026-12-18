@@ -1,12 +1,13 @@
 ---
 import type { Project } from '../data/types';
-interface Props { project: Project }
-const { project: p } = Astro.props;
+import { t, type Lang } from '../i18n/ui';
+interface Props { project: Project; lang?: Lang }
+const { project: p, lang = 'en' } = Astro.props;
 ---
 {(p.links.length > 0 || p.private) && (
   <p class="links ui">
     {p.links.map((l) => <a href={l.href}>{l.label}</a>)}
-    {p.private && <span class="note">Private repository</span>}
+    {p.private && <span class="note">{t(lang, 'links.private')}</span>}
   </p>
 )}
 

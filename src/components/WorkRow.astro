@@ -1,14 +1,15 @@
 ---
 import type { Project } from '../data/types';
 import Links from './Links.astro';
-interface Props { project: Project }
-const { project: p } = Astro.props;
+import type { Lang } from '../i18n/ui';
+interface Props { project: Project; lang?: Lang }
+const { project: p, lang = 'en' } = Astro.props;
 ---
 <li class="row" data-project={p.slug} data-private={p.private ? 'true' : undefined}>
   <div>
     <div class="title-row">
       <h3>{p.title}</h3>
-      <Links project={p} />
+      <Links project={p} lang={lang} />
     </div>
     {(p.year || p.status) && <p class="meta ui muted">{[p.status, p.year].filter(Boolean).join(', ')}</p>}
   </div>
