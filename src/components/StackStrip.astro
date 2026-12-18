@@ -1,8 +1,9 @@
 ---
-import { skills } from '../data/skills';
+import { getSkills } from '../data/localized';
 import { t, type Lang } from '../i18n/ui';
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
+const skills = getSkills(lang);
 ---
 <section class="wrap stack" aria-labelledby="stack-title">
   <h2 id="stack-title" class="visually-hidden">{t(lang, 'stack.title')}</h2>

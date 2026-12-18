@@ -1,10 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '../assets/img/portrait.jpg';
-import { profile } from '../data/profile';
+import { getProfile } from '../data/localized';
 import { t, type Lang } from '../i18n/ui';
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
+const profile = getProfile(lang);
 ---
 <section class="hero wrap" aria-labelledby="hero-name">
   <div class="copy">

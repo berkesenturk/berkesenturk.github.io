@@ -1,13 +1,14 @@
 ---
-import { profile } from '../data/profile';
+import { getProfile } from '../data/localized';
 import { t, type Lang } from '../i18n/ui';
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
+const profile = getProfile(lang);
 
 const items = [
   { term: t(lang, 'meta.currently'), value: profile.currently },
   { term: t(lang, 'meta.education'), value: profile.education },
-  { term: t(lang, 'meta.languages'), value: 'English, German (B1), Turkish' },
+  { term: t(lang, 'meta.languages'), value: profile.metaLanguages },
 ];
 ---
 <div class="wrap">

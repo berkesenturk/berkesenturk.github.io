@@ -5,9 +5,9 @@ const { title, href, date, description, readTime, lang = 'en' } = Astro.props;
 const when = date.toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <li class="post">
-  <p class="when ui muted"><time datetime={date.toISOString().slice(0, 10)}>{when}</time>{readTime && `, ${readTime} ${t(lang, 'post.minRead')}`}</p>
-  <h3><a href={href}>{title}</a></h3>
-  <p class="desc">{description}</p>
+  <p class="when ui muted"><time datetime={date.toISOString().slice(0, 10)}>{when}</time>{readTime && `, ${readTime} ${t(lang, 'post.minRead')}`}{lang !== 'en' && `, ${t(lang, 'writing.inEnglish')}`}</p>
+  <h3 lang={lang !== 'en' ? 'en' : undefined}><a href={href}>{title}</a></h3>
+  <p class="desc" lang={lang !== 'en' ? 'en' : undefined}>{description}</p>
 </li>
 
 <style>

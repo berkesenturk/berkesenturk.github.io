@@ -1,8 +1,9 @@
 ---
-import { profile } from '../data/profile';
+import { getProfile } from '../data/localized';
 import { t, type Lang } from '../i18n/ui';
 interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props;
+const profile = getProfile(lang);
 ---
 <section id="contact" class="wrap contact" aria-labelledby="contact-title">
   <h2 id="contact-title">{t(lang, 'contact.title')}</h2>

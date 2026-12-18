@@ -8,15 +8,16 @@ import WorkRow from './WorkRow.astro';
 import TimelineRow from './TimelineRow.astro';
 import PostCard from './PostCard.astro';
 import Contact from './Contact.astro';
-import { projects } from '../data/projects';
-import { experience } from '../data/experience';
-import { education } from '../data/education';
-import { profile } from '../data/profile';
+import { getProjects, getExperience, getEducation, getProfile } from '../data/localized';
 import { getPublishedPosts, postPath } from '../lib/posts';
 import { t, type Lang } from '../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const projects = getProjects(lang);
+const experience = getExperience(lang);
+const education = getEducation(lang);
+const profile = getProfile(lang);
 
 const featured = projects.filter((p) => p.featured);
 const more = projects.filter((p) => !p.featured);
