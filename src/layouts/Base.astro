@@ -11,8 +11,10 @@ interface Props {
   path: string;
   type?: 'website' | 'article';
   lang?: Lang;
+  /** Only the two homepages have a translation. */
+  alternates?: boolean;
 }
-const { title, description, ogImage = '/og.png', path, type = 'website', lang = 'en' } = Astro.props;
+const { title, description, ogImage = '/og.png', path, type = 'website', lang = 'en', alternates = false } = Astro.props;
 const site = Astro.site!;
 const url = new URL(path, site).href;
 const image = new URL(ogImage, site).href;
@@ -35,12 +37,18 @@ const image = new URL(ogImage, site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
+    {alternates && <>
+      <link rel="alternate" hreflang="en" href={new URL('/', site).href} />
+      <link rel="alternate" hreflang="de" href={new URL('/de/', site).href} />
+      <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />
+    </>}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Berke Şentürk: blog" href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#f4f6f6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0d1820" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content={type} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_GB'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />

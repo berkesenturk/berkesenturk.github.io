@@ -82,3 +82,46 @@ test('German writing section lists English posts, marked as English', () => {
   assert.match(visibleText(w), /auf Englisch/);
   assert.match(w, /href="\/blog\/\d{4}\/\d{2}\/\d{2}\/[^"]+\/"/);
 });
+
+const tag = (h, re) => h.match(re)?.[0] ?? '';
+const SITE = 'https://berkesenturk.github.io';
+const LANG_A = /<a[^>]*class="lang[^"]*"[^>]*>[^<]*<\/a>/;
+
+test('homepages declare each other as translations', () => {
+  for (const p of ['index.html', 'de/index.html']) {
+    const h = read(p);
+    assert.match(h, new RegExp(`<link rel="alternate" hreflang="en" href="${SITE}/">`), p);
+    assert.match(h, new RegExp(`<link rel="alternate" hreflang="de" href="${SITE}/de/">`), p);
+    assert.match(h, new RegExp(`<link rel="alternate" hreflang="x-default" href="${SITE}/">`), p);
+  }
+});
+
+test('language switch links the counterpart page', () => {
+  const enA = tag(read('index.html'), LANG_A);
+  assert.match(enA, /href="\/de\/"/); assert.match(enA, /hreflang="de"/); assert.match(enA, />DE</);
+  const deA = tag(de(), LANG_A);
+  assert.match(deA, /href="\/"/); assert.match(deA, /hreflang="en"/); assert.match(deA, />EN</);
+});
+
+test('blog pages stay English, without hreflang, switch to /de/', () => {
+  for (const p of ['blog/index.html', 'blog/2026/02/19/eo-ml-day-02-getting-data/index.html']) {
+    const h = read(p);
+    assert.match(h, /<html[^>]*lang="en"/, p);
+    assert.doesNotMatch(h, /<link rel="alternate" hreflang=/, p);
+    assert.match(tag(h, LANG_A), /href="\/de\/"/, p);
+  }
+});
+
+test('German page has its own social preview', () => {
+  assert.match(de(), new RegExp(`<meta property="og:image" content="${SITE}/og-de\\.png">`));
+  assert.match(de(), /<meta property="og:locale" content="de_DE">/);
+  assert.match(read('index.html'), /<meta property="og:locale" content="en_GB">/);
+  assert.ok(exists('og-de.png'));
+});
+
+test('sitemap lists /de/ with alternates and no German blog', () => {
+  const xml = read('sitemap-0.xml');
+  assert.match(xml, new RegExp(`<loc>${SITE}/de/</loc>`));
+  assert.match(xml, /hreflang="de"/);
+  assert.doesNotMatch(xml, /\/de\/blog/);
+});

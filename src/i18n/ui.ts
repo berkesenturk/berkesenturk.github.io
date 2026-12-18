@@ -41,6 +41,7 @@ const en = {
   'theme.toLight': 'Switch to light theme',
   'time.to': ' to ',
   'post.minRead': 'min read',
+  'switch.name': 'Deutsche Version',
 } as const;
 
 export type UiKey = keyof typeof en;
@@ -86,6 +87,7 @@ const de: Record<UiKey, string> = {
   'theme.toLight': 'Zu hellem Design wechseln',
   'time.to': ' bis ',
   'post.minRead': 'Min. Lesezeit',
+  'switch.name': 'English version',
 };
 
 export const ui: Record<Lang, Record<UiKey, string>> = { en, de };
