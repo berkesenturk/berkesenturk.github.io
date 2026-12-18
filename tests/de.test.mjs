@@ -133,3 +133,11 @@ test('German page offers the German CV', () => {
   assert.ok(exists('cv/Berke_Senturk_Lebenslauf.pdf'));
   assert.ok([...read('index.html').matchAll(/href="(\/cv\/[^"]+)"/g)].every((m) => m[1] === '/cv/Berke_Senturk_CV.pdf'));
 });
+
+test('language switch name contains its visible text (WCAG 2.5.3)', () => {
+  for (const [p, code] of [['index.html', 'DE'], ['de/index.html', 'EN']]) {
+    const a = tag(read(p), LANG_A);
+    const name = a.match(/aria-label="([^"]*)"/)?.[1] ?? '';
+    assert.ok(name.startsWith(code), `${p}: "${name}" should start with ${code}`);
+  }
+});
