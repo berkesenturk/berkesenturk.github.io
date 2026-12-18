@@ -7,7 +7,7 @@ export const profileDe = {
   location: 'Kassel, Deutschland',
   currently: 'Gründer und Software Engineer, Gofrret',
   education: 'M.Sc. Remote Sensing and Geoinformatics, KIT (1,6)',
-  cvPath: '/cv/Berke_Senturk_CV.pdf',
+  cvPath: '/cv/Berke_Senturk_Lebenslauf.pdf',
   languages: ['Englisch (fließend)', 'Deutsch (B1, B2-Kurs läuft)', 'Türkisch (Muttersprache)', 'Spanisch (Konversationskenntnisse)'],
   metaLanguages: 'Englisch, Deutsch (B1), Türkisch',
 };

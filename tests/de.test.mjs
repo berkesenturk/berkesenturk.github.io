@@ -125,3 +125,11 @@ test('sitemap lists /de/ with alternates and no German blog', () => {
   assert.match(xml, /hreflang="de"/);
   assert.doesNotMatch(xml, /\/de\/blog/);
 });
+
+test('German page offers the German CV', () => {
+  const links = [...de().matchAll(/href="(\/cv\/[^"]+)"/g)].map((m) => m[1]);
+  assert.ok(links.length >= 2);
+  for (const l of links) assert.equal(l, '/cv/Berke_Senturk_Lebenslauf.pdf');
+  assert.ok(exists('cv/Berke_Senturk_Lebenslauf.pdf'));
+  assert.ok([...read('index.html').matchAll(/href="(\/cv\/[^"]+)"/g)].every((m) => m[1] === '/cv/Berke_Senturk_CV.pdf'));
+});
