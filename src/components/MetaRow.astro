@@ -1,10 +1,14 @@
 ---
-import { profile } from '../data/profile';
+import { getProfile } from '../data/localized';
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const profile = getProfile(lang);
 
 const items = [
-  { term: 'Currently', value: profile.currently },
-  { term: 'Education', value: profile.education },
-  { term: 'Languages', value: 'English, German (B1), Turkish' },
+  { term: t(lang, 'meta.currently'), value: profile.currently },
+  { term: t(lang, 'meta.education'), value: profile.education },
+  { term: t(lang, 'meta.languages'), value: profile.metaLanguages },
 ];
 ---
 <div class="wrap">
@@ -16,7 +20,7 @@ const items = [
       </div>
     ))}
     <div>
-      <dt class="ui muted">Contact</dt>
+      <dt class="ui muted">{t(lang, 'meta.contact')}</dt>
       <dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd>
     </div>
   </dl>

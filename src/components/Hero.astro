@@ -1,7 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '../assets/img/portrait.jpg';
-import { profile } from '../data/profile';
+import { getProfile } from '../data/localized';
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const profile = getProfile(lang);
 ---
 <section class="hero wrap" aria-labelledby="hero-name">
   <div class="copy">
@@ -9,14 +13,14 @@ import { profile } from '../data/profile';
     <p class="pitch">{profile.pitch}</p>
     <p class="background">{profile.background}</p>
     <div class="ctas">
-      <a class="btn primary" href="#work">See the work</a>
-      <a class="btn" href={profile.cvPath} download>Download CV (PDF)</a>
+      <a class="btn primary" href="#work">{t(lang, 'hero.seeWork')}</a>
+      <a class="btn" href={profile.cvPath} download>{t(lang, 'hero.downloadCv')}</a>
     </div>
   </div>
 
   <figure class="tile">
     <div class="frame">
-      <Image src={portrait} alt="Portrait of Berke Şentürk" widths={[200, 400]} sizes="200px" loading="eager" fetchpriority="high" />
+      <Image src={portrait} alt={t(lang, 'hero.portraitAlt')} widths={[200, 400]} sizes="200px" loading="eager" fetchpriority="high" />
       <span class="tick t1" aria-hidden="true"></span>
       <span class="tick t2" aria-hidden="true"></span>
       <span class="tick t3" aria-hidden="true"></span>

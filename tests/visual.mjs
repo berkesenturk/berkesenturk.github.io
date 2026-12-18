@@ -3,7 +3,7 @@
 const { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright');
 const base = process.env.BASE ?? 'http://localhost:4321';
 const out = process.argv[2] ?? 'shots';
-const pages = ['/', '/blog/', '/blog/2026/02/19/eo-ml-day-02-getting-data/'];
+const pages = ['/', '/de/', '/blog/', '/blog/2026/02/19/eo-ml-day-02-getting-data/'];
 const sizes = [[1440, 900], [360, 740]];
 const browser = await chromium.launch();
 let failed = false;

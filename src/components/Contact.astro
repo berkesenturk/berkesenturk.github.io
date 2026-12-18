@@ -1,14 +1,18 @@
 ---
-import { profile } from '../data/profile';
+import { getProfile } from '../data/localized';
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const profile = getProfile(lang);
 ---
 <section id="contact" class="wrap contact" aria-labelledby="contact-title">
-  <h2 id="contact-title">Get in touch</h2>
-  <p class="lead">{profile.availability} Email reaches me directly.</p>
+  <h2 id="contact-title">{t(lang, 'contact.title')}</h2>
+  <p class="lead">{profile.availability} {t(lang, 'contact.lead')}</p>
   <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
   <div class="ctas">
     <a class="btn primary" href={profile.linkedin}>LinkedIn</a>
     <a class="btn" href={profile.github}>GitHub</a>
-    <a class="btn" href={profile.cvPath} download>Download CV (PDF)</a>
+    <a class="btn" href={profile.cvPath} download>{t(lang, 'hero.downloadCv')}</a>
   </div>
 </section>
 

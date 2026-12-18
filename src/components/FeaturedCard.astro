@@ -2,9 +2,10 @@
 import { Image } from 'astro:assets';
 import type { Project } from '../data/types';
 import Links from './Links.astro';
+import type { Lang } from '../i18n/ui';
 
-interface Props { project: Project; eager?: boolean }
-const { project: p, eager = false } = Astro.props;
+interface Props { project: Project; eager?: boolean; lang?: Lang }
+const { project: p, eager = false, lang = 'en' } = Astro.props;
 ---
 <article class="feat" data-project={p.slug} data-private={p.private ? 'true' : undefined}>
   <div class="media">
@@ -27,7 +28,7 @@ const { project: p, eager = false } = Astro.props;
   <div class="body">
     <div class="title-row">
       <h3>{p.title}</h3>
-      <Links project={p} />
+      <Links project={p} lang={lang} />
     </div>
     {p.year && <p class="year ui muted">{p.year}</p>}
     <p class="blurb">{p.blurb}</p>

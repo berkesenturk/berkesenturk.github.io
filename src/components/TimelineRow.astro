@@ -1,17 +1,19 @@
 ---
 import type { Role, Degree } from '../data/types';
-interface Props { role?: Role; degree?: Degree }
-const { role, degree } = Astro.props;
+import { t, localizeDate, type Lang } from '../i18n/ui';
+interface Props { role?: Role; degree?: Degree; lang?: Lang }
+const { role, degree, lang = 'en' } = Astro.props;
+const span = (a: string, b: string) => `${localizeDate(lang, a)}${t(lang, 'time.to')}${localizeDate(lang, b)}`;
 ---
 {role && role.compact && (
   <li class="row compact">
-    <p class="when ui muted">{role.start} to {role.end}</p>
+    <p class="when ui muted">{span(role.start, role.end)}</p>
     <p class="line"><strong class="ui">{role.title}, {role.org}</strong> <span class="muted">({role.place})</span>. {role.bullets[0]}</p>
   </li>
 )}
 {role && !role.compact && (
   <li class="row">
-    <p class="when ui muted">{role.start} to {role.end}</p>
+    <p class="when ui muted">{span(role.start, role.end)}</p>
     <div class="who">
       <h3>{role.org}</h3>
       <p class="sub ui muted">{role.title}, {role.place}</p>
@@ -22,7 +24,7 @@ const { role, degree } = Astro.props;
 )}
 {degree && (
   <li class="row">
-    <p class="when ui muted">{degree.start} to {degree.end}</p>
+    <p class="when ui muted">{span(degree.start, degree.end)}</p>
     <div class="who">
       <h3>{degree.degree}</h3>
       <p class="sub ui muted">{degree.school}, {degree.place}</p>

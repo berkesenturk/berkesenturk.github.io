@@ -1,0 +1,71 @@
+---
+import Hero from './Hero.astro';
+import MetaRow from './MetaRow.astro';
+import StackStrip from './StackStrip.astro';
+import SectionHead from './SectionHead.astro';
+import FeaturedCard from './FeaturedCard.astro';
+import WorkRow from './WorkRow.astro';
+import TimelineRow from './TimelineRow.astro';
+import PostCard from './PostCard.astro';
+import Contact from './Contact.astro';
+import { getProjects, getExperience, getEducation, getProfile } from '../data/localized';
+import { getPublishedPosts, postPath } from '../lib/posts';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const projects = getProjects(lang);
+const experience = getExperience(lang);
+const education = getEducation(lang);
+const profile = getProfile(lang);
+
+const featured = projects.filter((p) => p.featured);
+const more = projects.filter((p) => !p.featured);
+const posts = (await getPublishedPosts()).slice(0, 3).map((p) => ({
+  title: p.data.title,
+  href: postPath(p),
+  date: p.data.date,
+  description: p.data.description ?? '',
+  readTime: p.data.read_time,
+}));
+---
+<Hero lang={lang} />
+<MetaRow lang={lang} />
+<StackStrip lang={lang} />
+
+<section id="work" class="wrap block" aria-labelledby="work-title">
+  <SectionHead id="work" title={t(lang, 'work.title')} lede={t(lang, 'work.lede')} />
+  {featured.map((p, i) => <FeaturedCard project={p} eager={i === 0} lang={lang} />)}
+  <h3 class="subhead">{t(lang, 'work.more')}</h3>
+  <ul class="plain">{more.map((p) => <WorkRow project={p} lang={lang} />)}</ul>
+</section>
+
+<section id="experience" class="wrap block" aria-labelledby="experience-title">
+  <SectionHead id="experience" title={t(lang, 'experience.title')} lede={t(lang, 'experience.lede')} />
+  <ul class="plain">{experience.map((r) => <TimelineRow role={r} lang={lang} />)}</ul>
+</section>
+
+<section id="education" class="wrap block" aria-labelledby="education-title">
+  <SectionHead id="education" title={t(lang, 'education.title')} lede={`${t(lang, 'education.languagesPrefix')}${profile.languages.join(', ')}.`} />
+  <ul class="plain">{education.map((d) => <TimelineRow degree={d} lang={lang} />)}</ul>
+</section>
+
+<section id="writing" class="wrap block" aria-labelledby="writing-title">
+  <SectionHead id="writing" title={t(lang, 'writing.title')} lede={t(lang, 'writing.lede')} />
+  {posts.length > 0 ? (
+    <ul class="plain">{posts.map((p) => <PostCard {...p} lang={lang} />)}</ul>
+  ) : (
+    <p class="muted">{t(lang, 'writing.none')}</p>
+  )}
+  <p class="all ui"><a href="/blog/">{t(lang, 'writing.all')}</a></p>
+</section>
+
+<Contact lang={lang} />
+
+
+<style>
+  .block { padding-top: 5.5rem; }
+  .plain { list-style: none; margin: 0; padding: 0; }
+  .subhead { font-size: var(--s2); letter-spacing: -0.02em; margin: 3.5rem 0 0.5rem; }
+  .all { margin-top: 1.25rem; }
+</style>

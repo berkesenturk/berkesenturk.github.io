@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { t, type Lang } from '../i18n/ui';
 
 interface Props {
   title: string;
@@ -9,14 +10,17 @@ interface Props {
   ogImage?: string;
   path: string;
   type?: 'website' | 'article';
+  lang?: Lang;
+  /** Only the two homepages have a translation. */
+  alternates?: boolean;
 }
-const { title, description, ogImage = '/og.png', path, type = 'website' } = Astro.props;
+const { title, description, ogImage = '/og.png', path, type = 'website', lang = 'en', alternates = false } = Astro.props;
 const site = Astro.site!;
 const url = new URL(path, site).href;
 const image = new URL(ogImage, site).href;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <script is:inline data-theme>
       (function () {
@@ -33,12 +37,18 @@ const image = new URL(ogImage, site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
+    {alternates && <>
+      <link rel="alternate" hreflang="en" href={new URL('/', site).href} />
+      <link rel="alternate" hreflang="de" href={new URL('/de/', site).href} />
+      <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />
+    </>}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Berke Şentürk: blog" href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#f4f6f6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0d1820" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content={type} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_GB'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
@@ -47,11 +57,11 @@ const image = new URL(ogImage, site).href;
     <slot name="head" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <Nav />
+    <a class="skip" href="#main">{t(lang, 'skip')}</a>
+    <Nav lang={lang} />
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>
